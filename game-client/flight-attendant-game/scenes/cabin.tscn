@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://cuqa163tsivq8"]
 
+[ext_resource type="PackedScene" uid="uid://2sk51a6365ij" path="res://scenes/flight_attendant.tscn" id="1_hn66x"]
+
 [sub_resource type="BoxMesh" id="BoxMesh_j3bil"]
 size = Vector3(12, 0.2, 4)
 
@@ -7,6 +9,8 @@ size = Vector3(12, 0.2, 4)
 albedo_color = Color(0.35686275, 0.47843137, 0.6, 1)
 
 [node name="Cabin" type="Node3D" unique_id=1211567160]
+
+[node name="FlightAttendant" parent="." unique_id=1094292715 instance=ExtResource("1_hn66x")]
 
 [node name="Floor" type="MeshInstance3D" parent="." unique_id=1744814877]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)

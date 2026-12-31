@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://2sk51a6365ij"]
+
+[ext_resource type="Script" uid="uid://cty3he53pbjlm" path="res://scenes/flight_attendant.gd" id="1_hhk8u"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_t3nsl"]
+radius = 0.3
+height = 1.6
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_kj3ly"]
+radius = 0.3
+height = 1.6
+
+[node name="FlightAttendant" type="CharacterBody3D" unique_id=1094292715]
+script = ExtResource("1_hhk8u")
+
+[node name="Body" type="MeshInstance3D" parent="." unique_id=1440268534]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+mesh = SubResource("CapsuleMesh_t3nsl")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=888273282]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+shape = SubResource("CapsuleShape3D_kj3ly")
+
+[node name="FollowCamera" type="Camera3D" parent="." unique_id=2110950125]
+transform = Transform3D(1, 0, 0, 0, 0.70710677, 0.70710677, 0, -0.70710677, 0.70710677, 0, 6, 5)
+current = true
+fov = 45.0
