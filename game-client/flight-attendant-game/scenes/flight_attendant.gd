@@ -1,13 +1,13 @@
 extends CharacterBody3D
 class_name FlightAttendant
-const CHARACTER_SPEED = 3.0
+const CHARACTER_SPEED: float = 3.0
 
 func _ready() -> void:
 	_say_hi("Chinh")
 	
 	
-func _say_hi(name: String) -> void:
-	print("Welcome aboard, ", name, "!")
+func _say_hi(passenger_name: String) -> void:
+	print("Welcome aboard, ", passenger_name, "!")
 
 
 func _physics_process(_delta: float) -> void:
