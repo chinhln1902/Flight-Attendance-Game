@@ -3,13 +3,16 @@
 [ext_resource type="PackedScene" uid="uid://2sk51a6365ij" path="res://scenes/flight_attendant.tscn" id="1_hn66x"]
 [ext_resource type="PackedScene" uid="uid://cnjcrau4unisr" path="res://scenes/cabin_window.tscn" id="2_ixm0y"]
 [ext_resource type="PackedScene" uid="uid://00u38vdbthgl" path="res://scenes/bulkhead.tscn" id="3_84mq0"]
-[ext_resource type="Script" uid="uid://ce3jgbrsk46w8" path="res://scenes/seat_rows.gd" id="4_1hpa6"]
+[ext_resource type="Script" uid="uid://dgt56xp7x6nvn" path="res://scenes/cabin_rows.gd" id="4_1hpa6"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_j3bil"]
 size = Vector3(12, 0.2, 4)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fclmj"]
 albedo_color = Color(0.35686275, 0.47843137, 0.6, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1hpa6"]
+size = Vector3(12, 0.2, 4)
 
 [sub_resource type="BoxMesh" id="BoxMesh_hn66x"]
 size = Vector3(12, 0.01, 1)
@@ -47,7 +50,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
 mesh = SubResource("BoxMesh_j3bil")
 surface_material_override/0 = SubResource("StandardMaterial3D_fclmj")
 
-[node name="Camera3D" type="Camera3D" parent="." unique_id=2086940190]
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor" unique_id=533324095]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor/StaticBody3D" unique_id=1114239193]
+shape = SubResource("BoxShape3D_1hpa6")
+
+[node name="OverviewCamera" type="Camera3D" parent="." unique_id=2086940190]
 transform = Transform3D(1, 0, 0, 0, 0.70710677, 0.70710677, 0, -0.70710677, 0.70710677, 0, 8, 8)
 fov = 45.0
 
@@ -57,7 +65,7 @@ light_energy = 0.6
 shadow_enabled = true
 
 [node name="Aisle" type="MeshInstance3D" parent="." unique_id=1068446197]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0049998797, 0)
 mesh = SubResource("BoxMesh_hn66x")
 surface_material_override/0 = SubResource("StandardMaterial3D_4snhi")
 
@@ -105,7 +113,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 0)
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=606679699]
 environment = SubResource("Environment_skt0b")
 
-[node name="SeatRows" type="Node3D" parent="." unique_id=819021206]
+[node name="CabinRows" type="Node3D" parent="." unique_id=819021206]
 script = ExtResource("4_1hpa6")
 
 [node name="PartitionLeft" type="MeshInstance3D" parent="." unique_id=1927659895]

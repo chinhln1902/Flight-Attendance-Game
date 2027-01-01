@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://d0k70exab1ky1"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_fpx24"]
+size = Vector3(1.1, 0.35, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_457m8"]
+albedo_color = Color(0.8117647, 0.8392157, 0.8666667, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_af422"]
+size = Vector3(1.06, 0.31, 0.03)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3fadi"]
+albedo_color = Color(0.65625, 0.6364855, 0.60498047, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_xpwo6"]
+size = Vector3(0.2, 0.03, 0.03)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1njhs"]
+albedo_color = Color(1, 0.84705883, 0.5372549, 1)
+
+[node name="LuggageBin" type="Node3D" unique_id=1618490854]
+
+[node name="Box" type="MeshInstance3D" parent="." unique_id=1577852545]
+cast_shadow = 0
+mesh = SubResource("BoxMesh_fpx24")
+surface_material_override/0 = SubResource("StandardMaterial3D_457m8")
+
+[node name="Door" type="MeshInstance3D" parent="." unique_id=872366615]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.265)
+cast_shadow = 0
+mesh = SubResource("BoxMesh_af422")
+surface_material_override/0 = SubResource("StandardMaterial3D_3fadi")
+
+[node name="Handle" type="MeshInstance3D" parent="Door" unique_id=1085595957]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0.03)
+cast_shadow = 0
+mesh = SubResource("BoxMesh_xpwo6")
+surface_material_override/0 = SubResource("StandardMaterial3D_1njhs")

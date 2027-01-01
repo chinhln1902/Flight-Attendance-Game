@@ -1,13 +1,29 @@
 [gd_scene format=3 uid="uid://cnjcrau4unisr"]
 
-[sub_resource type="BoxMesh" id="BoxMesh_0jo3k"]
-size = Vector3(0.4, 0.6, 0.04)
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_fpx24"]
+radius = 0.2
+height = 0.6
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0jo3k"]
 albedo_color = Color(0.62352943, 0.827451, 0.9411765, 1)
 
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_457m8"]
+radius = 0.25
+height = 0.7
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_uxwg0"]
+albedo_color = Color(0.9490196, 0.9607843, 0.96862745, 1)
+
 [node name="CabinWindow" type="Node3D" unique_id=1820214644]
 
 [node name="Glass" type="MeshInstance3D" parent="." unique_id=1554403439]
-mesh = SubResource("BoxMesh_0jo3k")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.1, 0, 0, 0.035)
+cast_shadow = 0
+mesh = SubResource("CapsuleMesh_fpx24")
 surface_material_override/0 = SubResource("StandardMaterial3D_0jo3k")
+
+[node name="Frame" type="MeshInstance3D" parent="." unique_id=515158500]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.1, 0, 0, 0.02)
+cast_shadow = 0
+mesh = SubResource("CapsuleMesh_457m8")
+surface_material_override/0 = SubResource("StandardMaterial3D_uxwg0")
