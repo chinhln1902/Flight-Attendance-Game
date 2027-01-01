@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://d02px55dg08w4"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_a72ll"]
+albedo_color = Color(0.25923035, 0.66505575, 0.828125, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_s5k3r"]
+material = SubResource("StandardMaterial3D_a72ll")
+top_radius = 0.06
+bottom_radius = 0.06
+height = 1.9
+
+[node name="Curtain" type="Node3D" unique_id=1662862731]
+
+[node name="Fold" type="MeshInstance3D" parent="." unique_id=1771184174]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, -0.45)
+mesh = SubResource("CylinderMesh_s5k3r")
+
+[node name="Fold2" type="MeshInstance3D" parent="." unique_id=423846354]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, -0.35)
+mesh = SubResource("CylinderMesh_s5k3r")
+
+[node name="Fold3" type="MeshInstance3D" parent="." unique_id=1023452100]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, -0.25)
+mesh = SubResource("CylinderMesh_s5k3r")
+
+[node name="Fold4" type="MeshInstance3D" parent="." unique_id=2105794979]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, -0.15)
+mesh = SubResource("CylinderMesh_s5k3r")
+
+[node name="Fold5" type="MeshInstance3D" parent="." unique_id=266973591]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, -0.05)
+mesh = SubResource("CylinderMesh_s5k3r")
+
+[node name="Fold6" type="MeshInstance3D" parent="." unique_id=352882544]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, 0.05)
+mesh = SubResource("CylinderMesh_s5k3r")
+
+[node name="Fold7" type="MeshInstance3D" parent="." unique_id=233701951]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, 0.15)
+mesh = SubResource("CylinderMesh_s5k3r")
+
+[node name="Fold8" type="MeshInstance3D" parent="." unique_id=1800720506]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, 0.25)
+mesh = SubResource("CylinderMesh_s5k3r")
+
+[node name="Fold9" type="MeshInstance3D" parent="." unique_id=488801171]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, 0.35)
+mesh = SubResource("CylinderMesh_s5k3r")
+
+[node name="Fold10" type="MeshInstance3D" parent="." unique_id=1432216245]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, 0.45)
+mesh = SubResource("CylinderMesh_s5k3r")

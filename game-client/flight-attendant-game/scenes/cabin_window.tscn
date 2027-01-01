@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://cnjcrau4unisr"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_0jo3k"]
+size = Vector3(0.4, 0.6, 0.04)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0jo3k"]
+albedo_color = Color(0.62352943, 0.827451, 0.9411765, 1)
+
+[node name="CabinWindow" type="Node3D" unique_id=1820214644]
+
+[node name="Glass" type="MeshInstance3D" parent="." unique_id=1554403439]
+mesh = SubResource("BoxMesh_0jo3k")
+surface_material_override/0 = SubResource("StandardMaterial3D_0jo3k")
