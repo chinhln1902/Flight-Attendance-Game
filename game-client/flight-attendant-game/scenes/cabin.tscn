@@ -1,12 +1,42 @@
 [gd_scene format=3 uid="uid://cuqa163tsivq8"]
 
 [ext_resource type="PackedScene" uid="uid://2sk51a6365ij" path="res://scenes/flight_attendant.tscn" id="1_hn66x"]
+[ext_resource type="PackedScene" uid="uid://cnjcrau4unisr" path="res://scenes/cabin_window.tscn" id="2_ixm0y"]
+[ext_resource type="PackedScene" uid="uid://00u38vdbthgl" path="res://scenes/bulkhead.tscn" id="3_84mq0"]
+[ext_resource type="Script" uid="uid://ce3jgbrsk46w8" path="res://scenes/seat_rows.gd" id="4_1hpa6"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_j3bil"]
 size = Vector3(12, 0.2, 4)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fclmj"]
 albedo_color = Color(0.35686275, 0.47843137, 0.6, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_hn66x"]
+size = Vector3(12, 0.01, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4snhi"]
+albedo_color = Color(0.23921569, 0.33333334, 0.4392157, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_ixm0y"]
+flip_faces = true
+top_radius = 2.15
+bottom_radius = 2.15
+height = 12.0
+cap_top = false
+cap_bottom = false
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_84mq0"]
+albedo_color = Color(0.627451, 0.6392157, 0.64705884, 1)
+
+[sub_resource type="Environment" id="Environment_skt0b"]
+background_mode = 1
+background_color = Color(0.26245117, 0.31738275, 0.390625, 1)
+ambient_light_source = 2
+ambient_light_color = Color(1, 1, 1, 1)
+ambient_light_energy = 0.4
+
+[sub_resource type="BoxMesh" id="BoxMesh_1hpa6"]
+size = Vector3(0.12, 1.1, 1.2)
 
 [node name="Cabin" type="Node3D" unique_id=1211567160]
 
@@ -23,4 +53,65 @@ fov = 45.0
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=2080621366]
 transform = Transform3D(0.8660254, -0.43301272, 0.24999999, 0, 0.49999997, 0.86602545, -0.5, -0.75, 0.43301266, 0, 0, 0)
+light_energy = 0.6
 shadow_enabled = true
+
+[node name="Aisle" type="MeshInstance3D" parent="." unique_id=1068446197]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
+mesh = SubResource("BoxMesh_hn66x")
+surface_material_override/0 = SubResource("StandardMaterial3D_4snhi")
+
+[node name="Fuselage" type="MeshInstance3D" parent="." unique_id=829065401]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0.8, 0)
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_ixm0y")
+surface_material_override/0 = SubResource("StandardMaterial3D_84mq0")
+
+[node name="Windows" type="Node3D" parent="." unique_id=1986354389]
+
+[node name="CabinWindow10" parent="Windows" unique_id=1820214644 instance=ExtResource("2_ixm0y")]
+transform = Transform3D(1, 0, 0, 0, 0.9961947, -0.08715574, 0, 0.08715574, 0.9961947, -4.8, 1, -2.12)
+
+[node name="CabinWindow2" parent="Windows" unique_id=106418555 instance=ExtResource("2_ixm0y")]
+transform = Transform3D(1, 0, 0, 0, 0.9961947, -0.08715574, 0, 0.08715574, 0.9961947, -3.6, 1, -2.12)
+
+[node name="CabinWindow3" parent="Windows" unique_id=346338610 instance=ExtResource("2_ixm0y")]
+transform = Transform3D(1, 0, 0, 0, 0.9961947, -0.08715574, 0, 0.08715574, 0.9961947, -2.4, 1, -2.12)
+
+[node name="CabinWindow4" parent="Windows" unique_id=1152441468 instance=ExtResource("2_ixm0y")]
+transform = Transform3D(1, 0, 0, 0, 0.9961947, -0.08715574, 0, 0.08715574, 0.9961947, -1.2, 1, -2.12)
+
+[node name="CabinWindow5" parent="Windows" unique_id=513794857 instance=ExtResource("2_ixm0y")]
+transform = Transform3D(1, 0, 0, 0, 0.9961947, -0.08715574, 0, 0.08715574, 0.9961947, 0, 1, -2.12)
+
+[node name="CabinWindow6" parent="Windows" unique_id=414013536 instance=ExtResource("2_ixm0y")]
+transform = Transform3D(1, 0, 0, 0, 0.9961947, -0.08715574, 0, 0.08715574, 0.9961947, 1.2, 1, -2.12)
+
+[node name="CabinWindow7" parent="Windows" unique_id=651868876 instance=ExtResource("2_ixm0y")]
+transform = Transform3D(1, 0, 0, 0, 0.9961947, -0.08715574, 0, 0.08715574, 0.9961947, 2.4, 1, -2.12)
+
+[node name="CabinWindow8" parent="Windows" unique_id=1506934765 instance=ExtResource("2_ixm0y")]
+transform = Transform3D(1, 0, 0, 0, 0.9961947, -0.08715574, 0, 0.08715574, 0.9961947, 3.6, 1, -2.12)
+
+[node name="CabinWindow9" parent="Windows" unique_id=292325676 instance=ExtResource("2_ixm0y")]
+transform = Transform3D(1, 0, 0, 0, 0.9961947, -0.08715574, 0, 0.08715574, 0.9961947, 4.8, 1, -2.12)
+
+[node name="Bulkhead" parent="." unique_id=2053973193 instance=ExtResource("3_84mq0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, 0)
+
+[node name="Bulkhead2" parent="." unique_id=745298182 instance=ExtResource("3_84mq0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 0)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=606679699]
+environment = SubResource("Environment_skt0b")
+
+[node name="SeatRows" type="Node3D" parent="." unique_id=819021206]
+script = ExtResource("4_1hpa6")
+
+[node name="PartitionLeft" type="MeshInstance3D" parent="." unique_id=1927659895]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.69, 0.55, -1.25)
+mesh = SubResource("BoxMesh_1hpa6")
+
+[node name="PartitionRight" type="MeshInstance3D" parent="." unique_id=120348164]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.69, 0.55, 1.25)
+mesh = SubResource("BoxMesh_1hpa6")

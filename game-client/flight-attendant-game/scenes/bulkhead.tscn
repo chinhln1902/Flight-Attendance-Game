@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://00u38vdbthgl"]
+
+[ext_resource type="PackedScene" uid="uid://d02px55dg08w4" path="res://scenes/curtain.tscn" id="1_0kryf"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_l7baa"]
+albedo_color = Color(0.93560606, 0.95314866, 0.96484375, 1)
+
+[node name="Bulkhead" type="CSGCombiner3D" unique_id=2053973193]
+
+[node name="Wall" type="CSGCylinder3D" parent="." unique_id=304105745]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0.8, 0)
+radius = 2.15
+height = 0.1
+sides = 64
+material = SubResource("StandardMaterial3D_l7baa")
+
+[node name="Doorway" type="CSGBox3D" parent="." unique_id=415606716]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, 0)
+operation = 2
+size = Vector3(0.4, 1.9, 1)
+
+[node name="BelowFloor" type="CSGBox3D" parent="." unique_id=2108084306]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+operation = 2
+size = Vector3(0.4, 2, 5)
+
+[node name="Curtain" parent="." unique_id=1662862731 instance=ExtResource("1_0kryf")]
